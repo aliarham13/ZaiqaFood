@@ -24,8 +24,10 @@
     "heroNote": "A table full of flavour, ready for you.",
     "categoriesLabel": "Menu Categories",
     "extrasTitle": "A little extra",
-    "extrasDescription": "Add something on the side or grab a drink.",
-    "footer": "Made fresh for you. Flavour in Every Bite!"
+    "extrasDescription": "Add something on the side or grab a drink."
+  },
+  "footer": {
+    "credit": "Design & Developed by Ali Arham Mujahid with '\uD83D\uDC8C'"
   },
   "categories": [
     {
@@ -210,8 +212,7 @@
   "common": {
     "priceOnRequest": "Price on request",
     "productListLabel": "{category} Products",
-    "scrollCue": "Scroll to explore more",
-    "menuLink": "https://zaiqafood.pk/menu",
+    "menuPath": "/",
     "loading": "Loading",
     "error": "Something went wrong",
     "notFoundTitle": "Page not found",
@@ -229,6 +230,7 @@
       { "id": "error", "label": "Error" }
     ],
     "menuUrl": "Menu URL",
+    "menuUrlPlaceholder": "Your current site URL",
     "invalidUrl": "Enter a valid web address starting with http:// or https://.",
     "generateButton": "Generate QR Code",
     "emptyTitle": "No QR Generated Yet",
@@ -240,6 +242,7 @@
     "scanPrompt": "SCAN TO EXPLORE OUR MENU",
     "downloadButton": "Download QR Code",
     "downloadFileName": "zaiqa-food-menu-qr.png",
+    "downloadError": "Could not download the QR image",
     "copyButton": "Copy Link",
     "downloadSuccess": "QR image downloaded!",
     "copySuccess": "Menu link copied!",
@@ -257,6 +260,7 @@
     "copyButton": "Copy Menu Link",
     "downloadButton": "Download QR Image",
     "downloadFileName": "zaiqa-food-menu-qr.png",
+    "downloadError": "Could not download the QR image",
     "copySuccess": "Menu link copied!",
     "copyUnavailable": "Copy unavailable in this browser",
     "downloadSuccess": "QR image downloaded!",

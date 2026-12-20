@@ -49,15 +49,14 @@ export interface Locale {
     categoriesLabel: string;
     extrasTitle: string;
     extrasDescription: string;
-    footer: string;
   };
+  footer: { credit: string };
   categories: Category[];
   extras: { items: Extra[] };
   common: {
     priceOnRequest: string;
     productListLabel: string;
-    scrollCue: string;
-    menuLink: string;
+    menuPath: string;
     loading: string;
     error: string;
     notFoundTitle: string;
@@ -69,6 +68,7 @@ export interface Locale {
     description: string;
     states: { id: string; label: string }[];
     menuUrl: string;
+    menuUrlPlaceholder: string;
     invalidUrl: string;
     generateButton: string;
     emptyTitle: string;
@@ -80,6 +80,7 @@ export interface Locale {
     scanPrompt: string;
     downloadButton: string;
     downloadFileName: string;
+    downloadError: string;
     copyButton: string;
     downloadSuccess: string;
     copySuccess: string;
@@ -97,6 +98,7 @@ export interface Locale {
     copyButton: string;
     downloadButton: string;
     downloadFileName: string;
+    downloadError: string;
     copySuccess: string;
     copyUnavailable: string;
     downloadSuccess: string;

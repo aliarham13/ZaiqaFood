@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Copy, Download, Link2, QrCode, Share2 } from "lucide-react";
 import { locale } from "@/data/menu";
+import { createBrandedQrImage, downloadQrImage, useCurrentMenuUrl } from "@/lib/qr";
 
 type QrState = "ready" | "empty" | "loading" | "invalid" | "error";
 
@@ -14,23 +14,48 @@ function isQrState(value: string): value is QrState {
 }
 
 export default function QrCreator() {
-  const [url, setUrl] = useState(locale.common.menuLink);
-  const [state, setState] = useState<QrState>("ready");
+  const currentMenuUrl = useCurrentMenuUrl();
+  const [urlOverride, setUrlOverride] = useState<string | null>(null);
+  const url = urlOverride ?? currentMenuUrl;
+  const [state, setState] = useState<QrState>("loading");
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [toast, setToast] = useState("");
+  const [generationRequest, setGenerationRequest] = useState(0);
 
   useEffect(() => {
-    if (state !== "ready" || !url) return;
+    if (!url) return;
+    try {
+      const parsedUrl = new URL(url);
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) return;
+    } catch {
+      return;
+    }
+
     let active = true;
-    QRCode.toDataURL(url, { width: 320, margin: 2, color: { dark: "#200A05", light: "#FFFFFF" } })
+    createBrandedQrImage(url)
       .then((result) => {
-        if (active) setQrDataUrl(result);
+        if (active) {
+          setQrDataUrl(result);
+          setState("ready");
+        }
       })
       .catch(() => {
         if (active) setState("error");
       });
     return () => { active = false; };
-  }, [url, state]);
+  }, [url, generationRequest]);
+
+  function handleUrlChange(value: string) {
+    setUrlOverride(value);
+    try {
+      const parsedUrl = new URL(value);
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) throw new Error();
+      setState("loading");
+      setGenerationRequest((request) => request + 1);
+    } catch {
+      setState(value ? "invalid" : "empty");
+    }
+  }
 
   async function generate() {
     let parsedUrl: URL;
@@ -42,14 +67,9 @@ export default function QrCreator() {
       return;
     }
 
+    setUrlOverride(parsedUrl.toString());
     setState("loading");
-    try {
-      const result = await QRCode.toDataURL(parsedUrl.toString(), { width: 320, margin: 2, color: { dark: "#200A05", light: "#FFFFFF" } });
-      setQrDataUrl(result);
-      setState("ready");
-    } catch {
-      setState("error");
-    }
+    setGenerationRequest((request) => request + 1);
   }
 
   async function copyLink() {
@@ -61,13 +81,14 @@ export default function QrCreator() {
     }
   }
 
-  function downloadQr() {
+  async function downloadQr() {
     if (!qrDataUrl) return;
-    const link = document.createElement("a");
-    link.href = qrDataUrl;
-    link.download = locale.qr.downloadFileName;
-    link.click();
-    setToast(locale.qr.downloadSuccess);
+    try {
+      await downloadQrImage(qrDataUrl, locale.qr.downloadFileName);
+      setToast(locale.qr.downloadSuccess);
+    } catch {
+      setToast(locale.qr.downloadError);
+    }
   }
 
   return (
@@ -100,7 +121,7 @@ export default function QrCreator() {
             <span className="text-sm font-semibold text-cream">{locale.qr.menuUrl}</span>
             <span className="relative">
               <Link2 className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-warm-yellow" size={19} aria-hidden="true" />
-              <input aria-label={locale.qr.menuUrl} value={url} onChange={(event) => setUrl(event.target.value)} type="url" inputMode="url" placeholder={locale.common.menuLink} className="glass-input w-full rounded-xl py-3.5 pl-11 pr-4 font-mono text-sm text-cream outline-none focus:border-warm-yellow focus:ring-2 focus:ring-warm-yellow/30" />
+              <input aria-label={locale.qr.menuUrl} value={url} onChange={(event) => handleUrlChange(event.target.value)} type="url" inputMode="url" placeholder={locale.qr.menuUrlPlaceholder} className="glass-input w-full rounded-xl py-3.5 pl-11 pr-4 font-mono text-sm text-cream outline-none focus:border-warm-yellow focus:ring-2 focus:ring-warm-yellow/30" />
             </span>
             {state === "invalid" && <span role="alert" className="text-xs text-error">{locale.qr.invalidUrl}</span>}
           </label>
@@ -116,12 +137,7 @@ export default function QrCreator() {
           {state === "error" && <div role="alert" className="flex min-h-72 flex-col items-center justify-center text-center"><h2 className="font-display text-xl font-bold text-cream">{locale.qr.errorTitle}</h2><p className="mt-2 text-sm text-cream/80">{locale.qr.errorDescription}</p></div>}
           {state === "ready" && qrDataUrl && (
             <div className="qr-preview-enter flex w-full flex-col items-center gap-4">
-              <div className="qr-print-card flex w-full flex-col items-center rounded-2xl p-5 text-center text-brand-brown">
-                <div className="font-display text-lg font-bold">{locale.brand.wordmark}</div>
-                <Image src={qrDataUrl} alt={locale.qr.previewAlt} width={176} height={176} unoptimized className="my-3 h-44 w-44" />
-                <p className="font-display text-xs font-bold tracking-wider">{locale.qr.scanPrompt}</p>
-                <p className="mt-1 text-xs">{locale.brand.tagline}</p>
-              </div>
+              <Image src={qrDataUrl} alt={locale.qr.previewAlt} width={384} height={480} unoptimized className="qr-print-card h-auto w-full max-w-80 rounded-2xl" />
               <button type="button" onClick={downloadQr} className="primary-button min-h-12 w-full py-3"><Download size={19} aria-hidden="true" />{locale.qr.downloadButton}</button>
               <div className="grid w-full grid-cols-2 gap-2.5">
                 <button type="button" onClick={copyLink} className="secondary-button min-h-12 py-3"><Copy size={18} aria-hidden="true" />{locale.qr.copyButton}</button>

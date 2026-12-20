@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Header from "@/components/layout/Header";
 import ProductCard from "@/components/menu/ProductCard";
 import { categories, getCategory, locale } from "@/data/menu";
@@ -48,17 +47,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
         <section aria-label={productListLabel} className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
-          {category.products.map((product, index) => (
-            <Fragment key={product.id}>
-              {index === 3 && category.products.length > 3 && (
-                <div className="scroll-cue md:hidden">
-                  <ChevronDown size={16} aria-hidden="true" />
-                  <span>{locale.common.scrollCue}</span>
-                </div>
-              )}
-              <ProductCard product={product} index={index} />
-            </Fragment>
-          ))}
+          {category.products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
         </section>
         {category.products.length <= 3 && <p className="text-center text-sm text-light-yellow/80">{locale.categoryErrors.singleItemHint}</p>}
       </main>

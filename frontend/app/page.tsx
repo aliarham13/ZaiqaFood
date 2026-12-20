@@ -26,7 +26,6 @@ export default function Home() {
           {categories.map((category, index) => <CategoryCard key={category.slug} category={category} index={index} />)}
         </section>
         <ExtrasSection />
-        <footer className="pb-2 pt-1 text-center text-sm text-light-yellow/80">{locale.home.footer}</footer>
       </main>
     </div>
   );

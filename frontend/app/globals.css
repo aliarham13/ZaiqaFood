@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&family=Spline+Sans+Mono:wght@500&family=Wix+Madefor+Display:wght@600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-dark-background: #200A05;
+  --color-brand-brown: #3C1006;
+  --color-surface: #3C1006;
+  --color-surface-container: #452922;
+  --color-surface-container-high: #532115;
+  --color-warm-yellow: #F5C542;
+  --color-light-yellow: #FFE8A3;
+  --color-cream: #FFF5DF;
+  --color-primary: #F5C542;
+  --color-on-primary: #200A05;
+  --color-error: #FF897D;
+  --font-display: "Wix Madefor Display", "Trebuchet MS", sans-serif;
+  --font-body: "Radio Canada Big", "Trebuchet MS", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body { margin: 0; background: #200A05; color: #FFF5DF; font-family: "Radio Canada Big", "Trebuchet MS", sans-serif; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+.site-shell { position: relative; min-height: 100vh; overflow-x: hidden; background: radial-gradient(circle at 15% 8%, rgba(245,197,66,.10), transparent 22rem), linear-gradient(145deg, rgba(60,16,6,.82), #200A05 72%); }
+.glass-panel { border: 1px solid rgba(245,197,66,.25); background: rgba(60,16,6,.60); backdrop-filter: blur(24px); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.primary-button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:9999px; background:#F5C542; color:#200A05; font-weight:700; transition:transform 150ms ease, background 150ms ease; }
+.primary-button:hover { background:#FFE8A3; }
+.primary-button:active { transform:scale(.98); }
+.secondary-button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:9999px; border:1px solid rgba(255,255,255,.15); background:rgba(60,16,6,.70); color:#FFF5DF; font-size:.875rem; font-weight:600; transition:150ms ease; }
+.secondary-button:hover { border-color:rgba(245,197,66,.50); color:#F5C542; }
+.icon-button { display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; border:1px solid rgba(255,255,255,.15); background:rgba(60,16,6,.75); color:#FFF5DF; backdrop-filter:blur(24px); transition:150ms ease; }
+.icon-button:hover { border-color:rgba(245,197,66,.50); color:#F5C542; }
+.category-card, .product-card { animation: surface-enter 300ms cubic-bezier(.2,0,0,1) both; transition:transform 240ms cubic-bezier(.2,0,0,1), border-color 240ms ease; }
+.category-card:hover { transform:translateY(-4px); border-color:rgba(245,197,66,.50); }
+.product-card:hover { border-color:rgba(245,197,66,.45); transform:translateY(-2px); }
+.page-enter { animation: surface-enter 300ms cubic-bezier(.2,0,0,1) both; }
+@keyframes surface-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}

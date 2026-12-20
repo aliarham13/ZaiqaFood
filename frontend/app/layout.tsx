@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { locale } from "@/data/menu";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Zaiqa Food — Digital Menu",
-  description: "Freshness in Every Bite.",
+  title: locale.metadata.title,
+  description: locale.metadata.description,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

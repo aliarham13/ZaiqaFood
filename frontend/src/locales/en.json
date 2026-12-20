@@ -1,0 +1,280 @@
+{
+  "brand": {
+    "name": "Zaiqa Food",
+    "wordmark": "ZAIQA FOOD",
+    "tagline": "Flavour in Every Bite!",
+    "homeLabel": "Zaiqa Food home"
+  },
+  "metadata": {
+    "title": "Zaiqa Food — Digital Menu",
+    "description": "Explore the Zaiqa Food menu: shawarma, burgers, fries, and our signature pizza."
+  },
+  "navigation": {
+    "allMenu": "All Menu",
+    "menu": "Menu",
+    "backToMenu": "Back to Menu",
+    "shareMenu": "Share menu link",
+    "createQr": "Create QR Link",
+    "closeShare": "Close sharing dialog",
+    "categoriesLabel": "Menu categories"
+  },
+  "home": {
+    "title": "What are you craving today?",
+    "description": "Explore our menu of freshly made favourites.",
+    "heroNote": "A table full of flavour, ready for you.",
+    "categoriesLabel": "Menu Categories",
+    "extrasTitle": "A little extra",
+    "extrasDescription": "Add something on the side or grab a drink.",
+    "footer": "Made fresh for you. Flavour in Every Bite!"
+  },
+  "categories": [
+    {
+      "slug": "shawarma",
+      "name": "Shawarma",
+      "description": "Golden-grilled wraps and shawarma favourites.",
+      "image": "/images/shawarma/category-shawarma.png",
+      "imageAlt": "Grilled shawarma wrap on a wooden board",
+      "products": [
+        {
+          "id": "grill-shawarma",
+          "name": "Grill Shawarma",
+          "price": "Rs. 200",
+          "image": "/images/shawarma/grill-shawarma.png",
+          "imageAlt": "Grilled chicken shawarma wrap"
+        },
+        {
+          "id": "grill-cheese-shawarma",
+          "name": "Grill Cheese Shawarma",
+          "price": "Rs. 250",
+          "image": "/images/shawarma/grill-cheese-shawarma.png",
+          "imageAlt": "Cheese grilled shawarma wrap"
+        },
+        {
+          "id": "zinger-shawarma",
+          "name": "Zinger Shawarma",
+          "price": "Rs. 300",
+          "image": "/images/shawarma/zinger-shawarma.png",
+          "imageAlt": "Crispy chicken zinger shawarma wrap"
+        },
+        {
+          "id": "zinger-cheese-shawarma",
+          "name": "Zinger Cheese Shawarma",
+          "price": "Rs. 350",
+          "image": "/images/shawarma/zinger-cheese-shawarma.png",
+          "imageAlt": "Crispy chicken shawarma with melted cheese"
+        },
+        {
+          "id": "platter-shawarma",
+          "name": "Platter Shawarma",
+          "price": "Rs. 550",
+          "image": "/images/shawarma/platter-shawarma.png",
+          "imageAlt": "Shawarma platter served with fries and dip"
+        }
+      ]
+    },
+    {
+      "slug": "burger",
+      "name": "Burgers",
+      "description": "Crispy zinger and grill burgers, made fresh.",
+      "image": "/images/burgers/category-burger.png",
+      "imageAlt": "Zaiqa Food signature burger",
+      "products": [
+        {
+          "id": "zinger-burger",
+          "name": "Zinger Burger",
+          "price": "Rs. 300",
+          "image": "/images/burgers/zinger-burger.png",
+          "imageAlt": "Crispy chicken zinger burger"
+        },
+        {
+          "id": "zinger-cheese-burger",
+          "name": "Zinger Cheese Burger",
+          "price": "Rs. 350",
+          "image": "/images/burgers/zinger-cheese-burger.png",
+          "imageAlt": "Zinger burger with melted cheese"
+        },
+        {
+          "id": "grill-burger",
+          "name": "Grill Burger",
+          "price": "Rs. 300",
+          "image": "/images/burgers/grill-burger.png",
+          "imageAlt": "Grilled chicken burger"
+        },
+        {
+          "id": "grill-cheese-burger",
+          "name": "Grill Cheese Burger",
+          "price": "Rs. 350",
+          "image": "/images/burgers/grill-cheese-burger.png",
+          "imageAlt": "Grilled burger with melted cheese"
+        }
+      ]
+    },
+    {
+      "slug": "fries",
+      "name": "Fries",
+      "description": "Golden fries, from classic to fully loaded.",
+      "image": "/images/fries/plain-fries-half.jpg",
+      "imageAlt": "Golden fries served in a metal cup",
+      "products": [
+        {
+          "id": "plain-fries-half",
+          "name": "Plain Fries Half",
+          "price": "Rs. 150",
+          "image": "/images/fries/plain-fries-half.jpg",
+          "imageAlt": "Plain golden french fries in a serving cup"
+        },
+        {
+          "id": "plain-fries-full",
+          "name": "Plain Fries Full",
+          "price": "Rs. 250",
+          "image": "/images/fries/plain-fries-full.jpg",
+          "imageAlt": "Full serving of plain french fries with dip"
+        },
+        {
+          "id": "masala-fries-half",
+          "name": "Masala Fries Half",
+          "price": "Rs. 200",
+          "image": "/images/fries/masala-fries-half.jpg",
+          "imageAlt": "Seasoned masala fries"
+        },
+        {
+          "id": "masala-fries-full",
+          "name": "Masala Fries Full",
+          "price": "Rs. 350",
+          "image": "/images/fries/masala-fries-full.jpg",
+          "imageAlt": "Full serving of spicy seasoned fries"
+        },
+        {
+          "id": "semi-loaded-fries-half",
+          "name": "Semi Loaded Fries Half",
+          "price": "Rs. 200",
+          "image": "/images/fries/semi-loaded-fries-half.jpg",
+          "imageAlt": "Fries with colourful toppings and sauce"
+        },
+        {
+          "id": "semi-loaded-fries-full",
+          "name": "Semi Loaded Fries Full",
+          "price": "Rs. 350",
+          "image": "/images/fries/semi-loaded-fries-full.jpg",
+          "imageAlt": "Loaded fries with cheese and sauce"
+        },
+        {
+          "id": "fully-loaded-fries",
+          "name": "Fully Loaded Fries",
+          "price": "Rs. 400",
+          "image": "/images/fries/fully-loaded-fries.jpg",
+          "imageAlt": "Fully loaded fries with cheese and toppings"
+        },
+        {
+          "id": "fully-loaded-fries-chicken-layers",
+          "name": "Fully Loaded Fries with Chicken Chicken Layers",
+          "price": "Rs. 550",
+          "image": "/images/fries/chicken-layer-fries.jpg",
+          "imageAlt": "Fried chicken served with fries and dipping sauce"
+        }
+      ]
+    },
+    {
+      "slug": "pizza",
+      "name": "Pizza",
+      "description": "One signature pizza, made the Zaiqa way.",
+      "image": "/images/pizza/zaiqa-special-pizza.png",
+      "imageAlt": "Zaiqa Food special pizza fresh from the oven",
+      "products": [
+        {
+          "id": "zaiqa-food-special",
+          "name": "Zaiqa Food Special",
+          "price": null,
+          "image": "/images/pizza/zaiqa-special-pizza.png",
+          "imageAlt": "Zaiqa Food special pizza topped with melted cheese"
+        }
+      ]
+    }
+  ],
+  "extras": {
+    "items": [
+      {
+        "id": "sauce-dip",
+        "name": "Sauce Dip (Any)",
+        "price": "Rs. 20",
+        "description": "Choose any sauce dip."
+      },
+      {
+        "id": "cold-drinks",
+        "name": "Cold Drinks",
+        "price": "On Demand",
+        "description": "Ask us for today's available drinks."
+      }
+    ]
+  },
+  "common": {
+    "priceOnRequest": "Price on request",
+    "productListLabel": "{category} Products",
+    "scrollCue": "Scroll to explore more",
+    "menuLink": "https://zaiqafood.pk/menu",
+    "loading": "Loading",
+    "error": "Something went wrong",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This Zaiqa Food menu page is unavailable.",
+    "backToMenuAction": "Back to Menu"
+  },
+  "qr": {
+    "pageTitle": "Create Your Menu QR",
+    "description": "Generate a print-ready QR code so guests can scan and explore the Zaiqa Food digital menu instantly.",
+    "states": [
+      { "id": "ready", "label": "Ready" },
+      { "id": "empty", "label": "Empty" },
+      { "id": "loading", "label": "Loading" },
+      { "id": "invalid", "label": "Invalid URL" },
+      { "id": "error", "label": "Error" }
+    ],
+    "menuUrl": "Menu URL",
+    "invalidUrl": "Enter a valid web address starting with http:// or https://.",
+    "generateButton": "Generate QR Code",
+    "emptyTitle": "No QR Generated Yet",
+    "emptyDescription": "Enter your menu URL and tap Generate QR Code.",
+    "generating": "Generating Zaiqa Menu QR...",
+    "errorTitle": "Could Not Generate QR",
+    "errorDescription": "Check your menu link and try again.",
+    "previewAlt": "Zaiqa Food menu QR code",
+    "scanPrompt": "SCAN TO EXPLORE OUR MENU",
+    "downloadButton": "Download QR Code",
+    "downloadFileName": "zaiqa-food-menu-qr.png",
+    "copyButton": "Copy Link",
+    "downloadSuccess": "QR image downloaded!",
+    "copySuccess": "Menu link copied!",
+    "copyUnavailable": "Copy unavailable in this browser",
+    "statusLabel": "QR generation status"
+  },
+  "share": {
+    "title": "Share Zaiqa Menu",
+    "description": "Let guests scan or tap to open the digital menu.",
+    "previewAlt": "Zaiqa Food QR preview",
+    "whatsApp": "WhatsApp",
+    "messages": "Messages",
+    "more": "More",
+    "readyMessage": "Ready to share — tap Copy or Download below",
+    "copyButton": "Copy Menu Link",
+    "downloadButton": "Download QR Image",
+    "downloadFileName": "zaiqa-food-menu-qr.png",
+    "copySuccess": "Menu link copied!",
+    "copyUnavailable": "Copy unavailable in this browser",
+    "downloadSuccess": "QR image downloaded!",
+    "shareSuccess": "Menu shared!",
+    "shareCancelled": "Sharing cancelled",
+    "shareError": "Could not prepare QR image",
+    "openingWhatsApp": "Opening WhatsApp share...",
+    "openingMessages": "Opening Messages...",
+    "shareTitle": "Zaiqa Food Menu",
+    "shareDescription": "Explore the Zaiqa Food digital menu"
+  },
+  "loadingScreen": {
+    "message": "Preparing the menu...",
+    "accessibleLabel": "Loading Zaiqa Food menu"
+  },
+  "categoryErrors": {
+    "notFoundTitle": "Menu category not found",
+    "notFoundDescription": "This menu category is unavailable.",
+    "singleItemHint": "This is the only item currently on this menu."
+  }
+}

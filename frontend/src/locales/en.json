@@ -68,7 +68,7 @@
         {
           "id": "platter-shawarma",
           "name": "Platter Shawarma",
-          "price": "Rs. 550",
+          "price": "Rs. 600",
           "image": "/images/shawarma/platter-shawarma.png",
           "imageAlt": "Shawarma platter served with fries and dip"
         }
@@ -84,28 +84,28 @@
         {
           "id": "zinger-burger",
           "name": "Zinger Burger",
-          "price": "Rs. 300",
+          "price": "Rs. 350",
           "image": "/images/burgers/zinger-burger.png",
           "imageAlt": "Crispy chicken zinger burger"
         },
         {
           "id": "zinger-cheese-burger",
           "name": "Zinger Cheese Burger",
-          "price": "Rs. 350",
+          "price": "Rs. 400",
           "image": "/images/burgers/zinger-cheese-burger.png",
           "imageAlt": "Zinger burger with melted cheese"
         },
         {
           "id": "grill-burger",
           "name": "Grill Burger",
-          "price": "Rs. 300",
+          "price": "Rs. 350",
           "image": "/images/burgers/grill-burger.png",
           "imageAlt": "Grilled chicken burger"
         },
         {
           "id": "grill-cheese-burger",
           "name": "Grill Cheese Burger",
-          "price": "Rs. 350",
+          "price": "Rs. 400",
           "image": "/images/burgers/grill-cheese-burger.png",
           "imageAlt": "Grilled burger with melted cheese"
         }
@@ -156,14 +156,14 @@
         {
           "id": "semi-loaded-fries-full",
           "name": "Semi Loaded Fries Full",
-          "price": "Rs. 350",
+          "price": "Rs. 500",
           "image": "/images/fries/semi-loaded-fries-full.jpg",
           "imageAlt": "Loaded fries with cheese and sauce"
         },
         {
           "id": "fully-loaded-fries",
           "name": "Fully Loaded Fries",
-          "price": "Rs. 400",
+          "price": "Rs. 450",
           "image": "/images/fries/fully-loaded-fries.jpg",
           "imageAlt": "Fully loaded fries with cheese and toppings"
         },
@@ -186,7 +186,7 @@
         {
           "id": "zaiqa-food-special",
           "name": "Zaiqa Food Special",
-          "price": null,
+          "price": "Rs. 2500",
           "image": "/images/pizza/zaiqa-special-pizza.png",
           "imageAlt": "Zaiqa Food special pizza topped with melted cheese"
         }
@@ -198,7 +198,7 @@
       {
         "id": "sauce-dip",
         "name": "Sauce Dip (Any)",
-        "price": "Rs. 20",
+        "price": "Rs. 50",
         "description": "Choose any sauce dip."
       },
       {

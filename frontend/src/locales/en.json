@@ -114,81 +114,56 @@
     {
       "slug": "fries",
       "name": "Fries",
-      "description": "Golden fries, from classic to fully loaded.",
-      "image": "/images/fries/plain-fries-half.jpg",
-      "imageAlt": "Golden fries served in a metal cup",
+      "description": "Fully loaded fries with or without cheese.",
+      "image": "/images/fries/fully-loaded-fries.jpg",
+      "imageAlt": "Fully loaded fries with cheese and toppings",
       "products": [
-        {
-          "id": "plain-fries-half",
-          "name": "Plain Fries Half",
-          "price": "Rs. 150",
-          "image": "/images/fries/plain-fries-half.jpg",
-          "imageAlt": "Plain golden french fries in a serving cup"
-        },
-        {
-          "id": "plain-fries-full",
-          "name": "Plain Fries Full",
-          "price": "Rs. 250",
-          "image": "/images/fries/plain-fries-full.jpg",
-          "imageAlt": "Full serving of plain french fries with dip"
-        },
-        {
-          "id": "masala-fries-half",
-          "name": "Masala Fries Half",
-          "price": "Rs. 200",
-          "image": "/images/fries/masala-fries-half.jpg",
-          "imageAlt": "Seasoned masala fries"
-        },
-        {
-          "id": "masala-fries-full",
-          "name": "Masala Fries Full",
-          "price": "Rs. 350",
-          "image": "/images/fries/masala-fries-full.jpg",
-          "imageAlt": "Full serving of spicy seasoned fries"
-        },
-        {
-          "id": "semi-loaded-fries-half",
-          "name": "Semi Loaded Fries Half",
-          "price": "Rs. 200",
-          "image": "/images/fries/semi-loaded-fries-half.jpg",
-          "imageAlt": "Fries with colourful toppings and sauce"
-        },
-        {
-          "id": "semi-loaded-fries-full",
-          "name": "Semi Loaded Fries Full",
-          "price": "Rs. 500",
-          "image": "/images/fries/semi-loaded-fries-full.jpg",
-          "imageAlt": "Loaded fries with cheese and sauce"
-        },
         {
           "id": "fully-loaded-fries",
           "name": "Fully Loaded Fries",
           "price": "Rs. 450",
           "image": "/images/fries/fully-loaded-fries.jpg",
-          "imageAlt": "Fully loaded fries with cheese and toppings"
+          "imageAlt": "Fully loaded fries with toppings"
         },
         {
-          "id": "fully-loaded-fries-chicken-layers",
-          "name": "Fully Loaded Fries with Chicken Chicken Layers",
-          "price": "Rs. 550",
-          "image": "/images/fries/chicken-layer-fries.jpg",
-          "imageAlt": "Fried chicken served with fries and dipping sauce"
+          "id": "fully-loaded-fries-with-cheese",
+          "name": "Fully Loaded Fries with Cheese",
+          "price": "Rs. 500",
+          "image": "/images/fries/fully-loaded-fries.jpg",
+          "imageAlt": "Fully loaded fries topped with cheese"
         }
       ]
     },
     {
       "slug": "pizza",
       "name": "Pizza",
-      "description": "One signature pizza, made the Zaiqa way.",
+      "description": "Zaiqa Special and Malai Boti pizzas in three sizes.",
       "image": "/images/pizza/zaiqa-special-pizza.png",
       "imageAlt": "Zaiqa Food special pizza fresh from the oven",
       "products": [
         {
-          "id": "zaiqa-food-special",
-          "name": "Zaiqa Food Special",
-          "price": "Rs. 2500",
+          "id": "zaiqa-special",
+          "name": "Zaiqa Special",
+          "price": null,
+          "sizes": [
+            { "name": "Small", "price": "Rs. 700" },
+            { "name": "Medium", "price": "Rs. 1100" },
+            { "name": "Large", "price": "Rs. 1700" }
+          ],
           "image": "/images/pizza/zaiqa-special-pizza.png",
           "imageAlt": "Zaiqa Food special pizza topped with melted cheese"
+        },
+        {
+          "id": "malai-boti",
+          "name": "Malai Boti",
+          "price": null,
+          "sizes": [
+            { "name": "Small", "price": "Rs. 700" },
+            { "name": "Medium", "price": "Rs. 1100" },
+            { "name": "Large", "price": "Rs. 1700" }
+          ],
+          "image": "/images/pizza/zaiqa-special-pizza.png",
+          "imageAlt": "Malai Boti pizza"
         }
       ]
     }

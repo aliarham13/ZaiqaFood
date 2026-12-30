@@ -49,7 +49,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <section aria-label={productListLabel} className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
           {category.products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
         </section>
-        {category.products.length <= 3 && <p className="text-center text-sm text-light-yellow/80">{locale.categoryErrors.singleItemHint}</p>}
+        {category.products.length === 1 && <p className="text-center text-sm text-light-yellow/80">{locale.categoryErrors.singleItemHint}</p>}
       </main>
     </div>
   );

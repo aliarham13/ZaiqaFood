@@ -1,9 +1,15 @@
 export type CategorySlug = "shawarma" | "burger" | "fries" | "pizza";
 
+export interface ProductSize {
+  name: string;
+  price: string;
+}
+
 export interface Product {
   id: string;
   name: string;
   price: string | null;
+  sizes?: ProductSize[];
   description?: string;
   image: string;
   imageAlt: string;

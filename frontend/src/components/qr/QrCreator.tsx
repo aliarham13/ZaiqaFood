@@ -106,7 +106,7 @@ export default function QrCreator() {
           </Link>
         </div>
       </header>
-      <main className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-4 pb-10 sm:px-5 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-10">
+      <main className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-4 pb-28 sm:px-5 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-10 lg:pb-10">
         <section className="glass-surface rounded-3xl p-5 md:p-8 lg:col-span-7">
           <h1 className="font-display text-[26px] font-bold text-cream md:text-[36px]">{locale.qr.pageTitle}</h1>
           <p className="mt-2 text-sm leading-6 text-cream/80 md:text-base">{locale.qr.description}</p>

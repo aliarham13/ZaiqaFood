@@ -34,7 +34,7 @@ export default function Header() {
             <span className="hidden text-sm font-bold sm:inline">{locale.navigation.createQr}</span>
           </Link>
         </div>
-        <nav aria-label={locale.navigation.categoriesLabel} className="mobile-category-nav order-3 flex w-full items-center gap-1 overflow-x-auto rounded-full border border-white/10 bg-white/4.5 p-1 md:order-2 md:w-auto md:gap-1.5 md:bg-surface/45 md:p-1.5">
+        <nav aria-label={locale.navigation.categoriesLabel} className="mobile-category-nav order-3 hidden w-full items-center gap-1 overflow-x-auto rounded-full border border-white/10 bg-white/4.5 p-1 md:order-2 md:flex md:w-auto md:gap-1.5 md:bg-surface/45 md:p-1.5">
           <Link href="/menu" className={`nav-chip ${pathname === "/menu" || pathname === "/" ? "nav-chip-active" : ""}`}>{locale.navigation.allMenu}</Link>
           {categories.map((item) => (
             <Link key={item.slug} href={`/menu/${item.slug}`} className={`nav-chip ${activeCategory === item.slug ? "nav-chip-active" : ""}`}>{item.name}</Link>

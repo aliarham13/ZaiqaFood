@@ -83,7 +83,7 @@ export default function ShareModal() {
   }
 
   return (
-    <div className="site-shell flex min-h-screen items-end justify-center p-4 sm:items-center">
+    <div className="site-shell flex min-h-screen items-end justify-center px-4 pb-24 pt-4 sm:items-center sm:py-4">
       <div className="modal-backdrop fixed inset-0" aria-hidden="true" />
       <section role="dialog" aria-modal="true" aria-labelledby="share-modal-title" className={`share-modal glass-modal relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col gap-4 overflow-y-auto rounded-3xl p-5 sm:gap-5 sm:p-6 ${isClosing ? "share-modal-exit" : ""}`}>
         <header className="flex items-start justify-between gap-4">

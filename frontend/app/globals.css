@@ -110,11 +110,11 @@ button, a { touch-action: manipulation; }
 .mobile-bottom-nav-link:active { transform: scale(.94); }
 .mobile-bottom-nav-link-active { color: #FFE8A3; background: rgba(245,197,66,.1); }
 .mobile-bottom-nav-link-active svg { filter: drop-shadow(0 0 7px rgba(245,197,66,.42)); }
-.swipe-gesture-root { min-height: 100dvh; touch-action: pan-y; }
+.swipe-gesture-root { min-height: 100dvh; overscroll-behavior-x: contain; touch-action: pan-y; }
 .swipe-screen { min-height: 100dvh; }
-.swipe-drag-active { will-change: transform, opacity; }
-.swipe-enter-left { animation: swipe-screen-in-right 220ms cubic-bezier(.2,0,0,1) both; }
-.swipe-enter-right { animation: swipe-screen-in-left 220ms cubic-bezier(.2,0,0,1) both; }
+.swipe-drag-active { user-select: none; -webkit-user-select: none; will-change: transform, opacity; }
+.swipe-enter-left { animation: swipe-screen-in-right 240ms cubic-bezier(.22,1,.36,1) both; }
+.swipe-enter-right { animation: swipe-screen-in-left 240ms cubic-bezier(.22,1,.36,1) both; }
 .nav-chip {
   display: inline-flex;
   min-height: 34px;

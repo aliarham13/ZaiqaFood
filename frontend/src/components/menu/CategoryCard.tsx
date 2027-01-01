@@ -10,13 +10,13 @@ const categoryIcons = {
   pizza: Pizza,
 };
 
-export default function CategoryCard({ category, index }: { category: Category; index: number }) {
+export default function CategoryCard({ category, index, priorityImages = true }: { category: Category; index: number; priorityImages?: boolean }) {
   const CategoryIcon = categoryIcons[category.slug];
 
   return (
     <Link href={`/menu/${category.slug}`} className="category-card glass-surface group relative flex flex-col overflow-hidden rounded-2xl" style={{ animationDelay: `${index * 80}ms` }}>
       <div className="relative h-36 w-full overflow-hidden md:aspect-4/3 md:h-auto">
-        <Image src={category.image} alt={category.imageAlt} fill priority={index === 0} sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        <Image src={category.image} alt={category.imageAlt} fill priority={priorityImages && index === 0} sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-linear-to-t from-dark-background via-dark-background/25 to-transparent" />
         <span className="absolute left-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-dark-background/55 text-warm-yellow backdrop-blur-md">
           <CategoryIcon size={19} aria-hidden="true" />

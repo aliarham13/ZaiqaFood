@@ -1,7 +1,10 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, type AnimationEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type PointerEvent, type ReactNode } from "react";
+import Header from "@/components/layout/Header";
+import SiteFooter from "@/components/layout/SiteFooter";
+import { CategoryMenuScreen, HomeMenuScreen } from "@/components/layout/MenuScreens";
 import { categories } from "@/data/menu";
 
 type SwipeNavigationProps = {
@@ -12,7 +15,7 @@ type SwipeNavigationProps = {
 const swipeThreshold = 56;
 const flickThreshold = 24;
 const flickVelocity = 0.45;
-const transitionDuration = 160;
+const resetDuration = 180;
 const routes = ["/", ...categories.map((category) => `/menu/${category.slug}`)];
 
 type PointerStart = {
@@ -24,10 +27,30 @@ type PointerStart = {
   velocityX: number;
 };
 
+function MenuScreenPreview({ href }: { href: string }) {
+  const category = categories.find((item) => `/menu/${item.slug}` === href);
+  const screen = href === "/"
+    ? <HomeMenuScreen preview />
+    : category
+      ? <CategoryMenuScreen category={category} preview />
+      : null;
+
+  return screen;
+}
+
+function resetInlineStyles(element: HTMLElement | null) {
+  if (!element) return;
+  element.style.removeProperty("transform");
+  element.style.removeProperty("transition");
+  element.style.removeProperty("top");
+}
+
 export default function SwipeNavigation({ children, fixedOverlay }: SwipeNavigationProps) {
   const router = useRouter();
   const pathname = usePathname();
   const screen = useRef<HTMLDivElement>(null);
+  const previousPanel = useRef<HTMLDivElement>(null);
+  const nextPanel = useRef<HTMLDivElement>(null);
   const pointerStart = useRef<PointerStart | null>(null);
   const lastDelta = useRef({ x: 0, y: 0 });
   const isDragging = useRef(false);
@@ -39,22 +62,15 @@ export default function SwipeNavigation({ children, fixedOverlay }: SwipeNavigat
   const previousHref = screenIndex > 0 ? routes[screenIndex - 1] : null;
   const nextHref = screenIndex >= 0 && screenIndex < routes.length - 1 ? routes[screenIndex + 1] : null;
 
-  useEffect(() => {
-    const element = screen.current;
-    if (!element) return;
-
+  useLayoutEffect(() => {
     isNavigating.current = false;
     isDragging.current = false;
-    element.style.removeProperty("transform");
-    element.style.removeProperty("opacity");
-    element.style.removeProperty("transition");
-    element.classList.remove("swipe-drag-active", "swipe-enter-left", "swipe-enter-right");
-
-    const direction = sessionStorage.getItem(`menu-swipe:${pathname}`);
-    if (direction === "left" || direction === "right") {
-      sessionStorage.removeItem(`menu-swipe:${pathname}`);
-      element.classList.add(`swipe-enter-${direction}`);
+    resetInlineStyles(screen.current);
+    for (const panel of [previousPanel.current, nextPanel.current]) {
+      resetInlineStyles(panel);
+      panel?.classList.remove("swipe-panel-visible");
     }
+    screen.current?.classList.remove("swipe-drag-active");
   }, [pathname]);
 
   useEffect(() => () => {
@@ -106,34 +122,54 @@ export default function SwipeNavigation({ children, fixedOverlay }: SwipeNavigat
       suppressClick.current = false;
       clickTimer.current = null;
     }, 120);
-    const destination = deltaX < 0 ? nextHref : previousHref;
-    const width = window.innerWidth || 1;
-    const visibleDelta = destination ? deltaX : deltaX * 0.24;
-    const element = screen.current;
-    if (!element) return;
 
-    element.classList.add("swipe-drag-active");
-    element.style.transition = "none";
-    element.style.transform = `translate3d(${visibleDelta}px, 0, 0)`;
-    element.style.opacity = destination ? String(1 - Math.min(Math.abs(deltaX) / width * 0.12, 0.12)) : "1";
+    const isForward = deltaX < 0;
+    const destination = isForward ? nextHref : previousHref;
+    const width = screen.current?.getBoundingClientRect().width || window.innerWidth || 1;
+    const visibleDelta = destination ? deltaX : deltaX * 0.24;
+    const currentScreen = screen.current;
+    const targetPanel = isForward ? nextPanel.current : previousPanel.current;
+    const otherPanel = isForward ? previousPanel.current : nextPanel.current;
+    if (!currentScreen) return;
+
+    currentScreen.classList.add("swipe-drag-active");
+    currentScreen.style.transition = "none";
+    currentScreen.style.transform = `translate3d(${visibleDelta}px, 0, 0)`;
+
+    otherPanel?.classList.remove("swipe-panel-visible");
+    if (destination && targetPanel) {
+      const startingOffset = isForward ? width : -width;
+      targetPanel.classList.add("swipe-panel-visible");
+      targetPanel.style.top = `${window.scrollY}px`;
+      targetPanel.style.transition = "none";
+      targetPanel.style.transform = `translate3d(${startingOffset + visibleDelta}px, 0, 0)`;
+    }
   }
 
   function resetScreen() {
-    const element = screen.current;
-    if (!element) return;
+    const currentScreen = screen.current;
+    const width = currentScreen?.getBoundingClientRect().width || window.innerWidth || 1;
+    if (!currentScreen) return;
 
-    element.style.transition = `transform ${transitionDuration}ms cubic-bezier(.2,0,0,1), opacity ${transitionDuration}ms ease`;
-    element.style.transform = "translate3d(0, 0, 0)";
-    element.style.opacity = "1";
+    currentScreen.style.transition = `transform ${resetDuration}ms cubic-bezier(.22,1,.36,1)`;
+    currentScreen.style.transform = "translate3d(0, 0, 0)";
+    for (const [panel, offset] of [[previousPanel.current, -width], [nextPanel.current, width]] as const) {
+      if (!panel) continue;
+      panel.style.transition = `transform ${resetDuration}ms cubic-bezier(.22,1,.36,1)`;
+      panel.style.transform = `translate3d(${offset}px, 0, 0)`;
+    }
+
     navigationTimer.current = window.setTimeout(() => {
       if (!isNavigating.current) {
-        element.style.removeProperty("transform");
-        element.style.removeProperty("opacity");
-        element.style.removeProperty("transition");
-        element.classList.remove("swipe-drag-active");
+        resetInlineStyles(currentScreen);
+        for (const panel of [previousPanel.current, nextPanel.current]) {
+          resetInlineStyles(panel);
+          panel?.classList.remove("swipe-panel-visible");
+        }
+        currentScreen.classList.remove("swipe-drag-active");
       }
       navigationTimer.current = null;
-    }, transitionDuration);
+    }, resetDuration);
   }
 
   function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
@@ -161,30 +197,27 @@ export default function SwipeNavigation({ children, fixedOverlay }: SwipeNavigat
       return;
     }
 
-    const incomingDirection = isForward ? "right" : "left";
-    sessionStorage.setItem(`menu-swipe:${destination}`, incomingDirection);
     isNavigating.current = true;
-    const element = screen.current;
-    const width = window.innerWidth || 1;
+    const width = screen.current?.getBoundingClientRect().width || window.innerWidth || 1;
     const remainingDistance = Math.max(0, width - Math.abs(deltaX));
-    const navigationDuration = Math.min(
-      220,
-      Math.max(100, remainingDistance / Math.max(Math.abs(start.velocityX), 1.3)),
-    );
-    if (element) {
-      element.style.transition = `transform ${navigationDuration}ms cubic-bezier(.22,1,.36,1), opacity ${navigationDuration}ms ease`;
-      element.style.transform = `translate3d(${isForward ? -width : width}px, 0, 0)`;
-      element.style.opacity = ".6";
+    const duration = Math.min(220, Math.max(100, remainingDistance / Math.max(Math.abs(start.velocityX), 1.3)));
+    const transition = `transform ${duration}ms cubic-bezier(.22,1,.36,1)`;
+    const currentScreen = screen.current;
+    const targetPanel = isForward ? nextPanel.current : previousPanel.current;
+
+    if (currentScreen) {
+      currentScreen.style.transition = transition;
+      currentScreen.style.transform = `translate3d(${isForward ? -width : width}px, 0, 0)`;
+    }
+    if (targetPanel) {
+      targetPanel.classList.add("swipe-panel-visible");
+      targetPanel.style.transition = transition;
+      targetPanel.style.transform = "translate3d(0, 0, 0)";
     }
     navigationTimer.current = window.setTimeout(() => {
       navigationTimer.current = null;
       router.push(destination);
-    }, navigationDuration);
-  }
-
-  function handleAnimationEnd(event: AnimationEvent<HTMLDivElement>) {
-    if (!event.animationName.startsWith("swipe-screen-in-")) return;
-    event.currentTarget.classList.remove("swipe-enter-left", "swipe-enter-right");
+    }, duration);
   }
 
   function cancelPointer(event: PointerEvent<HTMLDivElement>) {
@@ -193,6 +226,37 @@ export default function SwipeNavigation({ children, fixedOverlay }: SwipeNavigat
     isDragging.current = false;
     if (screen.current?.classList.contains("swipe-drag-active")) resetScreen();
   }
+
+  const pager = (
+    <div className="swipe-pager-viewport">
+      <div ref={screen} className="swipe-screen swipe-panel-current">
+        {children}
+        {screenIndex < 0 && <SiteFooter />}
+      </div>
+      {previousHref && (
+        <div
+          key={previousHref}
+          ref={previousPanel}
+          className="swipe-panel swipe-panel-previous"
+          aria-hidden="true"
+          inert
+        >
+          <MenuScreenPreview href={previousHref} />
+        </div>
+      )}
+      {nextHref && (
+        <div
+          key={nextHref}
+          ref={nextPanel}
+          className="swipe-panel swipe-panel-next"
+          aria-hidden="true"
+          inert
+        >
+          <MenuScreenPreview href={nextHref} />
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div
@@ -213,9 +277,15 @@ export default function SwipeNavigation({ children, fixedOverlay }: SwipeNavigat
         event.stopPropagation();
       }}
     >
-      <div ref={screen} className="swipe-screen" onAnimationEnd={handleAnimationEnd}>
-        {children}
-      </div>
+      {screenIndex >= 0 ? (
+        <div className="site-shell menu-shell">
+          <div className="ambient-light ambient-light-one" aria-hidden="true" />
+          {screenIndex === 0 && <div className="ambient-light ambient-light-two" aria-hidden="true" />}
+          <Header />
+          {pager}
+          <SiteFooter />
+        </div>
+      ) : pager}
       {fixedOverlay}
     </div>
   );

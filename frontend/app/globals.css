@@ -39,6 +39,8 @@ button, a { touch-action: manipulation; }
     radial-gradient(ellipse at 93% 36%, rgba(118,39,13,.35), transparent 42rem),
     linear-gradient(145deg, #351008 0%, #200A05 48%, #170704 100%);
 }
+.menu-shell { display: flex; flex-direction: column; }
+.menu-shell .swipe-pager-viewport { flex: 1 0 auto; }
 .site-shell::before {
   position: fixed;
   z-index: -1;
@@ -111,10 +113,15 @@ button, a { touch-action: manipulation; }
 .mobile-bottom-nav-link-active { color: #FFE8A3; background: rgba(245,197,66,.1); }
 .mobile-bottom-nav-link-active svg { filter: drop-shadow(0 0 7px rgba(245,197,66,.42)); }
 .swipe-gesture-root { min-height: 100dvh; overscroll-behavior-x: contain; touch-action: pan-y; }
-.swipe-screen { min-height: 100dvh; }
-.swipe-drag-active { user-select: none; -webkit-user-select: none; will-change: transform, opacity; }
-.swipe-enter-left { animation: swipe-screen-in-right 240ms cubic-bezier(.22,1,.36,1) both; }
-.swipe-enter-right { animation: swipe-screen-in-left 240ms cubic-bezier(.22,1,.36,1) both; }
+.swipe-pager-viewport { position: relative; width: 100%; overflow-x: clip; overflow-y: visible; }
+.swipe-screen, .swipe-panel { width: 100%; }
+.swipe-screen { position: relative; z-index: 1; }
+.swipe-panel { position: absolute; z-index: 2; top: 0; left: 0; visibility: hidden; pointer-events: none; }
+.swipe-panel-previous { transform: translate3d(-100%,0,0); }
+.swipe-panel-next { transform: translate3d(100%,0,0); }
+.swipe-panel-visible { visibility: visible; will-change: transform; }
+.swipe-drag-active { user-select: none; -webkit-user-select: none; will-change: transform; }
+.swipe-gesture-root .page-enter, .swipe-gesture-root .category-card, .swipe-gesture-root .product-card { animation: none; }
 .nav-chip {
   display: inline-flex;
   min-height: 34px;
@@ -292,8 +299,6 @@ button, a { touch-action: manipulation; }
 .loading-card { border-color: rgba(245,197,66,.4); }
 .page-enter { animation: surface-enter 320ms cubic-bezier(.2,0,0,1) both; }
 @keyframes surface-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes swipe-screen-in-right { from { opacity: .8; transform: translate3d(100%,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
-@keyframes swipe-screen-in-left { from { opacity: .8; transform: translate3d(-100%,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
 @keyframes modal-enter { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes modal-exit { to { opacity: 0; transform: translateY(14px) scale(.985); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

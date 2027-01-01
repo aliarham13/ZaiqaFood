@@ -37,6 +37,8 @@ export interface Locale {
     wordmark: string;
     tagline: string;
     homeLabel: string;
+    ownerName: string;
+    ownerTitle: string;
   };
   metadata: { title: string; description: string };
   navigation: {

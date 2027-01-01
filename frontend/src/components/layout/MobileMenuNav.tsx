@@ -2,8 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Utensils } from "lucide-react";
+import { Beef, House, Pizza, Sandwich, UtensilsCrossed } from "lucide-react";
 import { categories, locale } from "@/data/menu";
+import type { CategorySlug } from "@/types/menu";
+
+const categoryIcons = {
+  shawarma: Sandwich,
+  burger: Beef,
+  fries: UtensilsCrossed,
+  pizza: Pizza,
+} satisfies Record<CategorySlug, typeof House>;
 
 export default function MobileMenuNav() {
   const pathname = usePathname();
@@ -21,6 +29,7 @@ export default function MobileMenuNav() {
         </Link>
         {categories.map((category) => {
           const active = pathname === `/menu/${category.slug}`;
+          const Icon = categoryIcons[category.slug];
           return (
             <Link
               key={category.slug}
@@ -28,7 +37,7 @@ export default function MobileMenuNav() {
               aria-current={active ? "page" : undefined}
               className={`mobile-bottom-nav-link ${active ? "mobile-bottom-nav-link-active" : ""}`}
             >
-              <Utensils size={19} aria-hidden="true" />
+              <Icon size={19} aria-hidden="true" />
               <span>{category.name}</span>
             </Link>
           );

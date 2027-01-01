@@ -68,6 +68,53 @@ button, a { touch-action: manipulation; }
 }
 .mobile-category-nav { scrollbar-width: none; }
 .mobile-category-nav::-webkit-scrollbar { display: none; }
+.mobile-bottom-nav {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255,255,255,.12);
+  background: rgba(27,8,4,.88);
+  box-shadow: 0 -10px 34px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.05);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+.mobile-bottom-nav-inner {
+  display: flex;
+  width: min(100%, 32rem);
+  min-height: 3.5rem;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: .2rem;
+  margin: 0 auto;
+}
+.mobile-bottom-nav-link {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .22rem;
+  border-radius: .85rem;
+  color: rgba(255,245,223,.68);
+  font-size: .625rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.mobile-bottom-nav-link span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mobile-bottom-nav-link:active { transform: scale(.94); }
+.mobile-bottom-nav-link-active { color: #FFE8A3; background: rgba(245,197,66,.1); }
+.mobile-bottom-nav-link-active svg { filter: drop-shadow(0 0 7px rgba(245,197,66,.42)); }
+.swipe-gesture-root { min-height: 100dvh; overscroll-behavior-x: contain; touch-action: pan-y; }
+.swipe-screen { min-height: 100dvh; }
+.swipe-drag-active { user-select: none; -webkit-user-select: none; will-change: transform, opacity; }
+.swipe-enter-left { animation: swipe-screen-in-right 240ms cubic-bezier(.22,1,.36,1) both; }
+.swipe-enter-right { animation: swipe-screen-in-left 240ms cubic-bezier(.22,1,.36,1) both; }
 .nav-chip {
   display: inline-flex;
   min-height: 34px;
@@ -245,6 +292,8 @@ button, a { touch-action: manipulation; }
 .loading-card { border-color: rgba(245,197,66,.4); }
 .page-enter { animation: surface-enter 320ms cubic-bezier(.2,0,0,1) both; }
 @keyframes surface-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes swipe-screen-in-right { from { opacity: .8; transform: translate3d(100%,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes swipe-screen-in-left { from { opacity: .8; transform: translate3d(-100%,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
 @keyframes modal-enter { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes modal-exit { to { opacity: 0; transform: translateY(14px) scale(.985); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

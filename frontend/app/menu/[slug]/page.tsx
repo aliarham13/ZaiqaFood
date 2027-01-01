@@ -33,7 +33,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     <div className="site-shell">
       <div className="ambient-light ambient-light-one" aria-hidden="true" />
       <Header />
-      <main className="relative z-10 mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 pb-10 sm:px-5 md:gap-6 md:px-8 md:py-7">
+      <main className="relative z-10 mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 pb-28 sm:px-5 md:gap-6 md:px-8 md:py-7 md:pb-10">
         <Link href="/" className="back-button glass-surface w-fit rounded-full px-4 py-2.5">
           <ArrowLeft size={18} aria-hidden="true" />
           <span>{locale.navigation.backToMenu}</span>
